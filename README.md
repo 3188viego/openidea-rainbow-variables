@@ -8,7 +8,7 @@
 2. 打开 OpenIDEA 的「设置 → 插件」，从本地包安装，确认读取权限。
 3. 打开项目中的 Java 或 Python 文件。两种语言默认启用。
 
-插件 ID 为 `3188viego.rainbow-variables`，需要 OpenIDEA 插件 API `^1.20`。如已加载 `local.rainbow-variables`，请先禁用本地版，避免重复着色。
+插件 ID 为 `3188viego.rainbow-variables`，需要 OpenIDEA 插件 API `^1.23`。如已加载 `local.rainbow-variables`，请先禁用本地版，避免重复着色。
 
 ## 使用
 
