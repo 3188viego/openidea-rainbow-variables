@@ -1,0 +1,20 @@
+id = "3188viego.rainbow-variables"
+name = "Rainbow Variables"
+version = "1.0.0"
+description = "按作用域区分 Java 和 Python 变量，声明和引用保持同色。可单独开关，自动适配深浅主题。"
+authors = ["3188viego"]
+homepage = "https://github.com/3188viego/openidea-rainbow-variables"
+license = "Apache-2.0"
+categories = ["languages"]
+engines.openidea = "^1.20"
+wasm = "dist/plugin.wasm"
+
+[capabilities]
+required = ["editor.read", "project.read"]
+
+[contributes.settings]
+schema = "settings.schema.json"
+
+[[contributes.providers]]
+kinds = ["syntax-decorations", "semantic-tokens"]
+languages = ["java", "python"]

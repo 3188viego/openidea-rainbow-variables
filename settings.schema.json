@@ -1,0 +1,26 @@
+{
+  "properties": {
+    "java": {
+      "type": "boolean",
+      "title": "启用 Java 变量着色",
+      "default": true
+    },
+    "python": {
+      "type": "boolean",
+      "title": "启用 Python 变量着色",
+      "default": true
+    },
+    "dark": {
+      "type": "string",
+      "title": "深色主题变量色板",
+      "description": "用空格或逗号分隔 2 至 16 个 #RRGGBB 颜色。无效时使用默认值。",
+      "default": "#82D9FF #FFAC85 #A3DF86 #CCACFF #FF99C5 #68DFCA #F2D675 #91ACFF #F38E91 #B7CEFF #C5DB70 #ECAAF1 #77C5C8 #F7C5A5 #A8E6BF #C9BACF"
+    },
+    "light": {
+      "type": "string",
+      "title": "浅色主题变量色板",
+      "description": "按相同顺序对应深色主题。两套色板长度不同时使用较短的一套。",
+      "default": "#005C98 #A14611 #317122 #6F3DA9 #A5236A #007766 #856000 #354EB6 #BC283D #385E83 #596D02 #932C97 #006877 #8D4C38 #116836 #645477"
+    }
+  }
+}

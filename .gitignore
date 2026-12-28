@@ -1,0 +1,9 @@
+/target/
+/dist/
+*.oiplugin
+*.key
+*.pem
+.env
+/node_modules/
+.idea/
+.openidea/

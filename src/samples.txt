@@ -1,0 +1,659 @@
+java
+class Total {
+ int value;
+ void add(int value, String label) {
+   this.value = value;
+   int count = value, sum = count;
+   String 中文 = "🚀 count"; sum += 中文.length();
+   if (count > 0) { int extra = sum; log(extra, label); }
+   // count value sum
+   System.out.println(sum);
+ }
+}
+---
+Program	-1	0	0	10	1
+ClassDeclaration	0	0	0	10	1
+class	1	0	0	0	5
+Definition	1	0	6	0	11
+ClassBody	1	0	12	10	1
+{	4	0	12	0	13
+FieldDeclaration	4	1	1	1	11
+PrimitiveType	6	1	1	1	4
+VariableDeclarator	6	1	5	1	10
+Definition	8	1	5	1	10
+;	6	1	10	1	11
+MethodDeclaration	4	2	1	9	2
+void	11	2	1	2	5
+Definition	11	2	6	2	9
+FormalParameters	11	2	9	2	34
+(	14	2	9	2	10
+FormalParameter	14	2	10	2	19
+PrimitiveType	16	2	10	2	13
+Definition	16	2	14	2	19
+,	14	2	19	2	20
+FormalParameter	14	2	21	2	33
+TypeName	20	2	21	2	27
+Definition	20	2	28	2	33
+)	14	2	33	2	34
+Block	11	2	35	9	2
+{	24	2	35	2	36
+ExpressionStatement	24	3	3	3	22
+AssignmentExpression	26	3	3	3	21
+FieldAccess	27	3	3	3	13
+this	28	3	3	3	7
+.	28	3	7	3	8
+Identifier	28	3	8	3	13
+AssignOp	27	3	14	3	15
+Identifier	27	3	16	3	21
+;	26	3	21	3	22
+LocalVariableDeclaration	24	4	3	4	34
+PrimitiveType	35	4	3	4	6
+VariableDeclarator	35	4	7	4	20
+Definition	37	4	7	4	12
+AssignOp	37	4	13	4	14
+Identifier	37	4	15	4	20
+,	35	4	20	4	21
+VariableDeclarator	35	4	22	4	33
+Definition	42	4	22	4	25
+AssignOp	42	4	26	4	27
+Identifier	42	4	28	4	33
+;	35	4	33	4	34
+LocalVariableDeclaration	24	5	3	5	26
+TypeName	47	5	3	5	9
+VariableDeclarator	47	5	10	5	25
+Definition	49	5	10	5	12
+AssignOp	49	5	13	5	14
+StringLiteral	49	5	15	5	25
+;	47	5	25	5	26
+ExpressionStatement	24	5	27	5	46
+AssignmentExpression	54	5	27	5	45
+Identifier	55	5	27	5	30
+AssignOp	55	5	31	5	33
+MethodInvocation	55	5	34	5	45
+Identifier	58	5	34	5	36
+.	58	5	36	5	37
+MethodName	58	5	37	5	43
+Identifier	61	5	37	5	43
+ArgumentList	58	5	43	5	45
+(	63	5	43	5	44
+)	63	5	44	5	45
+;	54	5	45	5	46
+IfStatement	24	6	3	6	57
+if	67	6	3	6	5
+ParenthesizedExpression	67	6	6	6	17
+(	69	6	6	6	7
+BinaryExpression	69	6	7	6	16
+Identifier	71	6	7	6	12
+CompareOp	71	6	13	6	14
+IntegerLiteral	71	6	15	6	16
+)	69	6	16	6	17
+Block	67	6	18	6	57
+{	76	6	18	6	19
+LocalVariableDeclaration	76	6	20	6	36
+PrimitiveType	78	6	20	6	23
+VariableDeclarator	78	6	24	6	35
+Definition	80	6	24	6	29
+AssignOp	80	6	30	6	31
+Identifier	80	6	32	6	35
+;	78	6	35	6	36
+ExpressionStatement	76	6	37	6	55
+MethodInvocation	85	6	37	6	54
+MethodName	86	6	37	6	40
+Identifier	87	6	37	6	40
+ArgumentList	86	6	40	6	54
+(	89	6	40	6	41
+Identifier	89	6	41	6	46
+,	89	6	46	6	47
+Identifier	89	6	48	6	53
+)	89	6	53	6	54
+;	85	6	54	6	55
+}	76	6	56	6	57
+LineComment	24	7	3	7	21
+ExpressionStatement	24	8	3	8	27
+MethodInvocation	98	8	3	8	26
+FieldAccess	99	8	3	8	13
+Identifier	100	8	3	8	9
+.	100	8	9	8	10
+Identifier	100	8	10	8	13
+.	99	8	13	8	14
+MethodName	99	8	14	8	21
+Identifier	105	8	14	8	21
+ArgumentList	99	8	21	8	26
+(	107	8	21	8	22
+Identifier	107	8	22	8	25
+)	107	8	25	8	26
+;	98	8	26	8	27
+}	24	9	1	9	2
+}	4	10	0	10	1
+---
+1	2	14	2	19
+2	2	28	2	33
+1	3	16	3	21
+3	4	7	4	12
+1	4	15	4	20
+4	4	22	4	25
+3	4	28	4	33
+5	5	10	5	12
+4	5	27	5	30
+5	5	34	5	36
+3	6	7	6	12
+6	6	24	6	29
+4	6	32	6	35
+6	6	41	6	46
+2	6	48	6	53
+4	8	22	8	25
+===
+java
+class App {
+ void run(List<String> names) {
+   for (String name : names) { print(name); }
+   for (int i = 0; i < names.size(); i++) { print(names.get(i)); }
+   names.forEach(x -> print(x, names));
+   try { foo(); } catch (Exception err) { err.printStackTrace(); }
+ }
+}
+---
+Program	-1	0	0	7	1
+ClassDeclaration	0	0	0	7	1
+class	1	0	0	0	5
+Definition	1	0	6	0	9
+ClassBody	1	0	10	7	1
+{	4	0	10	0	11
+MethodDeclaration	4	1	1	6	2
+void	6	1	1	1	5
+Definition	6	1	6	1	9
+FormalParameters	6	1	9	1	29
+(	9	1	9	1	10
+FormalParameter	9	1	10	1	28
+GenericType	11	1	10	1	22
+TypeName	12	1	10	1	14
+TypeArguments	12	1	14	1	22
+TypeName	14	1	15	1	21
+Definition	11	1	23	1	28
+)	9	1	28	1	29
+Block	6	1	30	6	2
+{	18	1	30	1	31
+EnhancedForStatement	18	2	3	2	45
+for	20	2	3	2	6
+ForSpec	20	2	7	2	28
+(	22	2	7	2	8
+TypeName	22	2	8	2	14
+Definition	22	2	15	2	19
+:	22	2	20	2	21
+Identifier	22	2	22	2	27
+)	22	2	27	2	28
+Block	20	2	29	2	45
+{	29	2	29	2	30
+ExpressionStatement	29	2	31	2	43
+MethodInvocation	31	2	31	2	42
+MethodName	32	2	31	2	36
+Identifier	33	2	31	2	36
+ArgumentList	32	2	36	2	42
+(	35	2	36	2	37
+Identifier	35	2	37	2	41
+)	35	2	41	2	42
+;	31	2	42	2	43
+}	29	2	44	2	45
+ForStatement	18	3	3	3	66
+for	41	3	3	3	6
+ForSpec	41	3	7	3	41
+(	43	3	7	3	8
+LocalVariableDeclaration	43	3	8	3	18
+PrimitiveType	45	3	8	3	11
+VariableDeclarator	45	3	12	3	17
+Definition	47	3	12	3	13
+AssignOp	47	3	14	3	15
+IntegerLiteral	47	3	16	3	17
+;	45	3	17	3	18
+BinaryExpression	43	3	19	3	35
+Identifier	52	3	19	3	20
+CompareOp	52	3	21	3	22
+MethodInvocation	52	3	23	3	35
+Identifier	55	3	23	3	28
+.	55	3	28	3	29
+MethodName	55	3	29	3	33
+Identifier	58	3	29	3	33
+ArgumentList	55	3	33	3	35
+(	60	3	33	3	34
+)	60	3	34	3	35
+;	43	3	35	3	36
+UpdateExpression	43	3	37	3	40
+Identifier	64	3	37	3	38
+UpdateOp	64	3	38	3	40
+)	43	3	40	3	41
+Block	41	3	42	3	66
+{	68	3	42	3	43
+ExpressionStatement	68	3	44	3	64
+MethodInvocation	70	3	44	3	63
+MethodName	71	3	44	3	49
+Identifier	72	3	44	3	49
+ArgumentList	71	3	49	3	63
+(	74	3	49	3	50
+MethodInvocation	74	3	50	3	62
+Identifier	76	3	50	3	55
+.	76	3	55	3	56
+MethodName	76	3	56	3	59
+Identifier	79	3	56	3	59
+ArgumentList	76	3	59	3	62
+(	81	3	59	3	60
+Identifier	81	3	60	3	61
+)	81	3	61	3	62
+)	74	3	62	3	63
+;	70	3	63	3	64
+}	68	3	65	3	66
+ExpressionStatement	18	4	3	4	39
+MethodInvocation	88	4	3	4	38
+Identifier	89	4	3	4	8
+.	89	4	8	4	9
+MethodName	89	4	9	4	16
+Identifier	92	4	9	4	16
+ArgumentList	89	4	16	4	38
+(	94	4	16	4	17
+LambdaExpression	94	4	17	4	37
+Definition	96	4	17	4	18
+MethodInvocation	96	4	22	4	37
+MethodName	98	4	22	4	27
+Identifier	99	4	22	4	27
+ArgumentList	98	4	27	4	37
+(	101	4	27	4	28
+Identifier	101	4	28	4	29
+,	101	4	29	4	30
+Identifier	101	4	31	4	36
+)	101	4	36	4	37
+)	94	4	37	4	38
+;	88	4	38	4	39
+TryStatement	18	5	3	5	66
+try	109	5	3	5	6
+Block	109	5	7	5	17
+{	111	5	7	5	8
+ExpressionStatement	111	5	9	5	15
+MethodInvocation	113	5	9	5	14
+MethodName	114	5	9	5	12
+Identifier	115	5	9	5	12
+ArgumentList	114	5	12	5	14
+(	117	5	12	5	13
+)	117	5	13	5	14
+;	113	5	14	5	15
+}	111	5	16	5	17
+CatchClause	109	5	18	5	66
+catch	122	5	18	5	23
+CatchFormalParameter	122	5	24	5	39
+(	124	5	24	5	25
+CatchType	124	5	25	5	34
+TypeName	126	5	25	5	34
+Definition	124	5	35	5	38
+)	124	5	38	5	39
+Block	122	5	40	5	66
+{	130	5	40	5	41
+ExpressionStatement	130	5	42	5	64
+MethodInvocation	132	5	42	5	63
+Identifier	133	5	42	5	45
+.	133	5	45	5	46
+MethodName	133	5	46	5	61
+Identifier	136	5	46	5	61
+ArgumentList	133	5	61	5	63
+(	138	5	61	5	62
+)	138	5	62	5	63
+;	132	5	63	5	64
+}	130	5	65	5	66
+}	18	6	1	6	2
+}	4	7	0	7	1
+---
+1	1	23	1	28
+2	2	15	2	19
+1	2	22	2	27
+2	2	37	2	41
+3	3	12	3	13
+3	3	19	3	20
+1	3	23	3	28
+3	3	37	3	38
+1	3	50	3	55
+3	3	60	3	61
+1	4	3	4	8
+4	4	17	4	18
+4	4	28	4	29
+1	4	31	4	36
+5	5	35	5	38
+5	5	42	5	45
+===
+python
+class T:
+    def run(self, value: int, count=2):
+        self.value = value
+        items, result = [], value
+        for i, item in enumerate(items):
+            result += i + item
+        print("🚀", result, count=count)
+        return f"count {count} {result}"
+---
+Script	-1	0	0	7	40
+ClassDefinition	0	0	0	7	40
+class	1	0	0	0	5
+VariableName	1	0	6	0	7
+Body	1	0	7	7	40
+:	4	0	7	0	8
+FunctionDefinition	4	1	4	7	40
+def	6	1	4	1	7
+VariableName	6	1	8	1	11
+ParamList	6	1	11	1	38
+(	9	1	11	1	12
+VariableName	9	1	12	1	16
+,	9	1	16	1	17
+VariableName	9	1	18	1	23
+TypeDef	9	1	23	1	28
+:	14	1	23	1	24
+VariableName	14	1	25	1	28
+,	9	1	28	1	29
+VariableName	9	1	30	1	35
+AssignOp	9	1	35	1	36
+Number	9	1	36	1	37
+)	9	1	37	1	38
+Body	6	1	38	7	40
+:	22	1	38	1	39
+AssignStatement	22	2	8	2	26
+MemberExpression	24	2	8	2	18
+VariableName	25	2	8	2	12
+.	25	2	12	2	13
+PropertyName	25	2	13	2	18
+AssignOp	24	2	19	2	20
+VariableName	24	2	21	2	26
+AssignStatement	22	3	8	3	33
+VariableName	31	3	8	3	13
+,	31	3	13	3	14
+VariableName	31	3	15	3	21
+AssignOp	31	3	22	3	23
+ArrayExpression	31	3	24	3	26
+[	36	3	24	3	25
+]	36	3	25	3	26
+,	31	3	26	3	27
+VariableName	31	3	28	3	33
+ForStatement	22	4	8	6	0
+for	41	4	8	4	11
+VariableName	41	4	12	4	13
+,	41	4	13	4	14
+VariableName	41	4	15	4	19
+in	41	4	20	4	22
+CallExpression	41	4	23	4	39
+VariableName	47	4	23	4	32
+ArgList	47	4	32	4	39
+(	49	4	32	4	33
+VariableName	49	4	33	4	38
+)	49	4	38	4	39
+Body	41	4	39	6	0
+:	53	4	39	4	40
+UpdateStatement	53	5	12	5	30
+VariableName	55	5	12	5	18
+UpdateOp	55	5	19	5	21
+BinaryExpression	55	5	22	5	30
+VariableName	58	5	22	5	23
+ArithOp	58	5	24	5	25
+VariableName	58	5	26	5	30
+ExpressionStatement	22	6	8	6	40
+CallExpression	62	6	8	6	40
+VariableName	63	6	8	6	13
+ArgList	63	6	13	6	40
+(	65	6	13	6	14
+String	65	6	14	6	18
+,	65	6	18	6	19
+VariableName	65	6	20	6	26
+,	65	6	26	6	27
+VariableName	65	6	28	6	33
+AssignOp	65	6	33	6	34
+VariableName	65	6	34	6	39
+)	65	6	39	6	40
+ReturnStatement	22	7	8	7	40
+return	75	7	8	7	14
+FormatString	75	7	15	7	40
+FormatReplacement	77	7	23	7	30
+{	78	7	23	7	24
+VariableName	78	7	24	7	29
+}	78	7	29	7	30
+FormatReplacement	77	7	31	7	39
+{	82	7	31	7	32
+VariableName	82	7	32	7	38
+}	82	7	38	7	39
+---
+1	1	18	1	23
+2	1	30	1	35
+1	2	21	2	26
+3	3	8	3	13
+4	3	15	3	21
+1	3	28	3	33
+5	4	12	4	13
+6	4	15	4	19
+3	4	33	4	38
+4	5	12	5	18
+5	5	22	5	23
+6	5	26	5	30
+4	6	20	6	26
+2	6	34	6	39
+2	7	24	7	29
+4	7	32	7	38
+===
+python
+def outer(x, y):
+    z = x + y
+    def inner(x):
+        return x + z
+    return inner(x) + z
+---
+Script	-1	0	0	4	23
+FunctionDefinition	0	0	0	4	23
+def	1	0	0	0	3
+VariableName	1	0	4	0	9
+ParamList	1	0	9	0	15
+(	4	0	9	0	10
+VariableName	4	0	10	0	11
+,	4	0	11	0	12
+VariableName	4	0	13	0	14
+)	4	0	14	0	15
+Body	1	0	15	4	23
+:	10	0	15	0	16
+AssignStatement	10	1	4	1	13
+VariableName	12	1	4	1	5
+AssignOp	12	1	6	1	7
+BinaryExpression	12	1	8	1	13
+VariableName	15	1	8	1	9
+ArithOp	15	1	10	1	11
+VariableName	15	1	12	1	13
+FunctionDefinition	10	2	4	4	0
+def	19	2	4	2	7
+VariableName	19	2	8	2	13
+ParamList	19	2	13	2	16
+(	22	2	13	2	14
+VariableName	22	2	14	2	15
+)	22	2	15	2	16
+Body	19	2	16	4	0
+:	26	2	16	2	17
+ReturnStatement	26	3	8	3	20
+return	28	3	8	3	14
+BinaryExpression	28	3	15	3	20
+VariableName	30	3	15	3	16
+ArithOp	30	3	17	3	18
+VariableName	30	3	19	3	20
+ReturnStatement	10	4	4	4	23
+return	34	4	4	4	10
+BinaryExpression	34	4	11	4	23
+CallExpression	36	4	11	4	19
+VariableName	37	4	11	4	16
+ArgList	37	4	16	4	19
+(	39	4	16	4	17
+VariableName	39	4	17	4	18
+)	39	4	18	4	19
+ArithOp	36	4	20	4	21
+VariableName	36	4	22	4	23
+---
+1	0	10	0	11
+2	0	13	0	14
+3	1	4	1	5
+1	1	8	1	9
+2	1	12	1	13
+4	2	14	2	15
+4	3	15	3	16
+3	3	19	3	20
+1	4	17	4	18
+3	4	22	4	23
+===
+python
+def square(items, x):
+    values = [x * x for x in items]
+    return x + sum(values)
+---
+Script	-1	0	0	2	26
+FunctionDefinition	0	0	0	2	26
+def	1	0	0	0	3
+VariableName	1	0	4	0	10
+ParamList	1	0	10	0	20
+(	4	0	10	0	11
+VariableName	4	0	11	0	16
+,	4	0	16	0	17
+VariableName	4	0	18	0	19
+)	4	0	19	0	20
+Body	1	0	20	2	26
+:	10	0	20	0	21
+AssignStatement	10	1	4	1	35
+VariableName	12	1	4	1	10
+AssignOp	12	1	11	1	12
+ArrayComprehensionExpression	12	1	13	1	35
+[	15	1	13	1	14
+BinaryExpression	15	1	14	1	19
+VariableName	17	1	14	1	15
+ArithOp	17	1	16	1	17
+*	19	1	16	1	17
+VariableName	17	1	18	1	19
+for	15	1	20	1	23
+VariableName	15	1	24	1	25
+in	15	1	26	1	28
+VariableName	15	1	29	1	34
+]	15	1	34	1	35
+ReturnStatement	10	2	4	2	26
+return	27	2	4	2	10
+BinaryExpression	27	2	11	2	26
+VariableName	29	2	11	2	12
+ArithOp	29	2	13	2	14
+CallExpression	29	2	15	2	26
+VariableName	32	2	15	2	18
+ArgList	32	2	18	2	26
+(	34	2	18	2	19
+VariableName	34	2	19	2	25
+)	34	2	25	2	26
+---
+1	0	11	0	16
+2	0	18	0	19
+3	1	4	1	10
+4	1	14	1	15
+4	1	18	1	19
+4	1	24	1	25
+1	1	29	1	34
+2	2	11	2	12
+3	2	19	2	25
+===
+python
+def many():
+    name0 = 0
+    name1 = 1
+    name2 = 2
+    name3 = 3
+    name4 = 4
+    name5 = 5
+    name6 = 6
+    name7 = 7
+    name8 = 8
+    name9 = 9
+    name10 = 10
+    name11 = 11
+    name12 = 12
+    name13 = 13
+    name14 = 14
+    name15 = 15
+---
+Script	-1	0	0	16	15
+FunctionDefinition	0	0	0	16	15
+def	1	0	0	0	3
+VariableName	1	0	4	0	8
+ParamList	1	0	8	0	10
+(	4	0	8	0	9
+)	4	0	9	0	10
+Body	1	0	10	16	15
+:	7	0	10	0	11
+AssignStatement	7	1	4	1	13
+VariableName	9	1	4	1	9
+AssignOp	9	1	10	1	11
+Number	9	1	12	1	13
+AssignStatement	7	2	4	2	13
+VariableName	13	2	4	2	9
+AssignOp	13	2	10	2	11
+Number	13	2	12	2	13
+AssignStatement	7	3	4	3	13
+VariableName	17	3	4	3	9
+AssignOp	17	3	10	3	11
+Number	17	3	12	3	13
+AssignStatement	7	4	4	4	13
+VariableName	21	4	4	4	9
+AssignOp	21	4	10	4	11
+Number	21	4	12	4	13
+AssignStatement	7	5	4	5	13
+VariableName	25	5	4	5	9
+AssignOp	25	5	10	5	11
+Number	25	5	12	5	13
+AssignStatement	7	6	4	6	13
+VariableName	29	6	4	6	9
+AssignOp	29	6	10	6	11
+Number	29	6	12	6	13
+AssignStatement	7	7	4	7	13
+VariableName	33	7	4	7	9
+AssignOp	33	7	10	7	11
+Number	33	7	12	7	13
+AssignStatement	7	8	4	8	13
+VariableName	37	8	4	8	9
+AssignOp	37	8	10	8	11
+Number	37	8	12	8	13
+AssignStatement	7	9	4	9	13
+VariableName	41	9	4	9	9
+AssignOp	41	9	10	9	11
+Number	41	9	12	9	13
+AssignStatement	7	10	4	10	13
+VariableName	45	10	4	10	9
+AssignOp	45	10	10	10	11
+Number	45	10	12	10	13
+AssignStatement	7	11	4	11	15
+VariableName	49	11	4	11	10
+AssignOp	49	11	11	11	12
+Number	49	11	13	11	15
+AssignStatement	7	12	4	12	15
+VariableName	53	12	4	12	10
+AssignOp	53	12	11	12	12
+Number	53	12	13	12	15
+AssignStatement	7	13	4	13	15
+VariableName	57	13	4	13	10
+AssignOp	57	13	11	13	12
+Number	57	13	13	13	15
+AssignStatement	7	14	4	14	15
+VariableName	61	14	4	14	10
+AssignOp	61	14	11	14	12
+Number	61	14	13	14	15
+AssignStatement	7	15	4	15	15
+VariableName	65	15	4	15	10
+AssignOp	65	15	11	15	12
+Number	65	15	13	15	15
+AssignStatement	7	16	4	16	15
+VariableName	69	16	4	16	10
+AssignOp	69	16	11	16	12
+Number	69	16	13	16	15
+---
+0	1	4	1	9
+1	2	4	2	9
+2	3	4	3	9
+3	4	4	4	9
+4	5	4	5	9
+5	6	4	6	9
+6	7	4	7	9
+7	8	4	8	9
+8	9	4	9	9
+9	10	4	10	9
+10	11	4	11	10
+11	12	4	12	10
+12	13	4	13	10
+13	14	4	14	10
+14	15	4	15	10
+15	16	4	16	10
